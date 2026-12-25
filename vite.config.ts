@@ -19,6 +19,7 @@ export default defineConfig({
     outDir: 'dist',
     sourcemap: process.env.NODE_ENV !== 'production',
     target: 'esnext',
+
     rollupOptions: { input: './index.html' },
   },
   esbuild: { target: 'esnext' },
@@ -29,6 +30,7 @@ export default defineConfig({
     dedupe: [
       'three',
       '@pmndrs/uikit',
+
       '@pmndrs/uikit-horizon',
       '@pmndrs/uikit-lucide',
     ],
@@ -39,6 +41,7 @@ export default defineConfig({
       'three',
       '@pmndrs/uikit',
       '@pmndrs/uikit-horizon',
+
       '@pmndrs/uikit-lucide',
       '@drawcall/uikitml',
     ],
