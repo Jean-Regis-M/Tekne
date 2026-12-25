@@ -13,6 +13,7 @@ function framesFlowing(timeout = 400) {
     let n = 0;
     const t0 = performance.now();
     const f = () => {
+      
       n++;
       if (n >= 3) res(true);
       else if (performance.now() - t0 < timeout) requestAnimationFrame(f);
@@ -27,9 +28,11 @@ async function live() {
   if (await framesFlowing()) return;
   const st = window.__shoot;
   const prev = st.status;
+  
   st.status = `PAUSED: window not visible (${prev})`;
   st.pauses = (st.pauses || 0) + 1;
   window.__rec?.pause();
+  
   while (!(await framesFlowing())) await wait(500);
   await wait(800); // let a few frames render before continuing
   window.__rec?.resume();
@@ -40,6 +43,7 @@ const sleep = async (ms) => {
   const end = performance.now() + ms;
   while (performance.now() < end) {
     await live();
+    
     await wait(Math.min(100, end - performance.now()));
   }
 };
