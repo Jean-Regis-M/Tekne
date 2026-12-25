@@ -11,6 +11,7 @@
     "reference:status": "iwsdk reference status",
     "reference:warmup": "iwsdk reference warmup",
     "typecheck": "tsc --noEmit",
+    
     "build": "vite build",
     "preview": "vite preview",
     "test": "vitest run"
@@ -19,6 +20,7 @@
     "@iwsdk/core": "1.1.0-rc.2",
     "@pmndrs/uikit": "^1.0.74",
     "@pmndrs/uikit-horizon": "^1.0.74",
+    
     "@pmndrs/uikit-lucide": "^1.0.74",
     "three": "npm:super-three@0.185.0"
   },
