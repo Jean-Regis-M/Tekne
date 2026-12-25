@@ -28,6 +28,7 @@ createServer((req, res) => {
   const url = new URL(req.url, 'http://localhost');
   if (req.method !== 'POST' || url.pathname !== '/save' || !String(req.headers['content-type']).startsWith('video/webm')) {
     res.statusCode = 400;
+    
     return res.end('bad request');
   }
   const base = (url.searchParams.get('name') ?? 'clip').replace(/[^a-zA-Z0-9_-]/g, '_').slice(0, 60) || 'clip';
@@ -35,6 +36,7 @@ createServer((req, res) => {
   for (let i = 2; existsSync(file); i++) file = join(outDir, `${base}_${i}.webm`);
   const parts = [];
   let size = 0;
+  
   req.on('data', (c) => {
     size += c.length;
     if (size > MAX_BYTES) {
