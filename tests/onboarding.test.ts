@@ -13,11 +13,13 @@ describe('onboarding flow', () => {
     c.pigmentPicks = 1;
     expect(f.update(c).advanced).toBe(true);
     c.drops = 2;
+
     expect(f.update(c).progress).toBeCloseTo(2 / 3);
     c.drops = 3;
     f.update(c);
     c.stylusTravel = 0.41;
     f.update(c);
+
     c.combTravel = 0.2;
     f.update(c);
     expect(f.step?.id).toBe('print');
