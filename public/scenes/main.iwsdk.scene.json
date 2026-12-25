@@ -5,6 +5,7 @@
     "com.iwsdk.components.IBLGradient": {
       "sky": [
         0.96,
+        
         0.94,
         0.9,
         1
@@ -19,6 +20,7 @@
         0.46,
         0.42,
         0.38,
+        
         1
       ],
       "intensity": 0.25
