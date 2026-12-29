@@ -9,15 +9,18 @@
  * Requires Node 23.6+ (runs TypeScript by type stripping).
  */
 import { writeFileSync } from 'node:fs';
+
 import { crc32, deflateSync } from 'node:zlib';
 import { PALETTE, dropInverse, tineInverse, type V2 } from '../src/marbling/ops.ts';
 
 const [out = 'marble.png', wArg = '3000', hArg = '2000', seedArg = '1453'] = process.argv.slice(2);
 const W = Number(wArg);
+
 const H = Number(hArg);
 const ASPECT = W / H;
 // Surface in metres: 1.0 tall, ASPECT wide (like a large tekne).
 const SW = ASPECT;
+
 const SH = 1.0;
 
 let seed = Number(seedArg);
